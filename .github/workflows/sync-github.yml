@@ -21,8 +21,8 @@ jobs:
           GITLAB_REPO_URL: ${{ secrets.GITLAB_REPO_URL }}
           GITLAB_USER_EMAIL: ${{ secrets.GITLAB_USER_EMAIL }}
         run: |
-          git config user.name "Antoni Balcerzak"
-          git config user.email "$GITLAB_USER_EMAIL"
+          git config --global user.name "Antoni Balcerzak"
+          git config --global user.email "$GITLAB_USER_EMAIL"
 
           git clone "https://${GITLAB_USER}:${GITLAB_TOKEN}@${GITLAB_REPO_URL}" gitlab-repo
           cd gitlab-repo
