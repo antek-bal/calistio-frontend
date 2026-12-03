@@ -25,4 +25,8 @@ export class ExerciseService {
   public addExercise(exercise: Omit<Exercise, 'id'>): Observable<Exercise> {
     return this.http.post<Exercise>(this.apiUrl, exercise);
   }
+
+  public updateExercise(id: string, exercise: Omit<Exercise, 'id'>): Observable<Exercise> {
+    return this.http.put<Exercise>(`${this.apiUrl}/${id}`, { id, ...exercise });
+  }
 }
