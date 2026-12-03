@@ -14,6 +14,6 @@ export class ExerciseCardComponent {
   @Output() public deleted = new EventEmitter<string>();
 
   public delete(): void {
-    this.deleted.emit(this.exercise.id)
+    this.deleted.emit(this.exercise.id);
   }
 }

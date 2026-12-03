@@ -18,7 +18,7 @@ export class ExerciseListComponent implements OnInit {
 
   public exercises$!: Observable<Exercise[]>;
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.loadExercises();
   }
 

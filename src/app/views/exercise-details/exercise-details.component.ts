@@ -23,10 +23,12 @@ export class ExerciseDetailsComponent {
       if (!id) {
         return of(null);
       }
-      return this.exerciseService.getExerciseById(id).pipe(
+      
+return this.exerciseService.getExerciseById(id).pipe(
         catchError((err) => {
           console.error('Error while retrieving exercise details: ', err);
-          return of(null);
+          
+return of(null);
         })
       );
     })
@@ -34,7 +36,7 @@ export class ExerciseDetailsComponent {
 
   public onDelete(id: string): void {
     this.exerciseService.deleteExercise(id).subscribe({
-      next: () => this.router.navigate(['/exercises']),
+      next: () => void this.router.navigate(['/exercises']),
       error: (err) => console.error('Error while deleting exercise:', err),
     });
   }
