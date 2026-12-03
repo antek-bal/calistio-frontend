@@ -33,7 +33,7 @@ jobs:
           git fetch frontend
 
           if [ -d "project" ]; then
-            git subtree pull --prefix=project frontend main --no-edit
+            GIT_MERGE_AUTOEDIT=0 git subtree pull --prefix=project frontend main
           else
             git subtree add --prefix=project frontend main
           fi
