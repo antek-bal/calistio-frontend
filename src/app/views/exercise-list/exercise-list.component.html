@@ -1,6 +1,6 @@
 <div class="exercise-list-container">
     <h2 class="exercise-list-title">Exercise List</h2>
-    @for (exercise of exercises; track exercise.id) {
+    @for (exercise of exercises$ | async; track exercise.id) {
         <app-exercise-card [exercise]="exercise" (deleted)="onDeleteExercise($event)"/>
     }
 </div>

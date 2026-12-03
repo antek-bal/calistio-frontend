@@ -3,10 +3,12 @@ import { ExerciseService } from '../../services/exercise.service';
 import { Exercise } from '../../interfaces/exercise';
 import { ButtonComponent } from '../../components/button/button.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { AsyncPipe } from '@angular/common';
+import { catchError, map, Observable, of, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-exercise-details',
-  imports: [ButtonComponent, RouterLink],
+  imports: [ButtonComponent, RouterLink, AsyncPipe],
   templateUrl: './exercise-details.component.html',
   styleUrl: './exercise-details.component.scss',
 })
@@ -14,10 +16,18 @@ export class ExerciseDetailsComponent {
   private readonly route = inject(ActivatedRoute);
   private exerciseService = inject(ExerciseService);
 
-  protected exercise?: Exercise;
-
-  public ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.exercise = this.exerciseService.getExerciseById(id);
-  }
+  protected exercise$: Observable<Exercise | null> = this.route.paramMap.pipe(
+    map((params) => params.get('id')),
+    switchMap((id) => {
+      if (!id) {
+        return of(null);
+      }
+      return this.exerciseService.getExerciseById(id).pipe(
+        catchError((err) => {
+          console.error('Error while retrieving exercise details: ', err);
+          return of(null);
+        })
+      );
+    })
+  );
 }

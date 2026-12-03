@@ -1,4 +1,4 @@
-@if (exercise) {
+@if (exercise$ | async; as exercise) {
   <div>
     <h2>{{ exercise.name }} (ID: {{ exercise.id }})</h2>
     <p>{{ exercise.description || 'No description' }}</p>
