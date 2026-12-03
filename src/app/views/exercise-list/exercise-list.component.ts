@@ -12,11 +12,31 @@ import { ExerciseCardComponent } from '../../components/exercise-card/exercise-c
 export class ExerciseListComponent {
   private exerciseService = inject(ExerciseService);
 
-  protected get exercises(): Exercise[] {
-    return this.exerciseService.exercises;
+  public exercises: Exercise[] = [];
+
+  ngOnInit(): void {
+    this.loadExercises();
   }
 
-  public onDeleteExercise(id: number): void {
-    this.exerciseService.deleteExercise(id);
+  public loadExercises(): void {
+    this.exerciseService.getExercises().subscribe({
+      next: (data) => {
+        this.exercises = data;
+      },
+      error: (err) => {
+        console.error('Error while retrieving data: ', err);
+      }
+    });
+  }
+
+  public onDeleteExercise(id: string): void {
+    this.exerciseService.deleteExercise(id).subscribe({
+      next: () => {
+        this.loadExercises();
+      },
+      error: (err) => {
+        console.error('Error while deleting data: ', err);
+      }
+    });
   }
 }
