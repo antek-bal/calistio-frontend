@@ -4,10 +4,12 @@ import { Exercise } from '../../interfaces/exercise';
 import { ExerciseCardComponent } from '../../components/exercise-card/exercise-card.component';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import { ButtonComponent } from '../../components/button/button.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-exercise-list',
-  imports: [ExerciseCardComponent, AsyncPipe],
+  imports: [ExerciseCardComponent, AsyncPipe, ButtonComponent, RouterLink],
   templateUrl: './exercise-list.component.html',
   styleUrl: './exercise-list.component.scss',
 })

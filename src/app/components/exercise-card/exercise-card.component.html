@@ -4,6 +4,7 @@
     <span class="exercise-card-detail">Description: {{exercise.description}}</span>
     <div class="exercise-card-actions">
         <app-button text="Details" [routerLink]="['/exercises', exercise.id]"/>
+        <app-button text="Edit" [routerLink]="['/exercises', exercise.id, 'edit']"></app-button>
         <app-button text="Delete" (clicked)="delete()"/>
     </div>
 </div>

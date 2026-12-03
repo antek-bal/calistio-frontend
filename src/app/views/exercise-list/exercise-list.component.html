@@ -1,5 +1,9 @@
 <div class="exercise-list-container">
-    <h2 class="exercise-list-title">Exercise List</h2>
+    <div class="exercise-list-header">
+        <h2 class="exercise-list-title">Exercise List</h2>
+        <app-button text="Create new" routerLink="/exercises/new"></app-button>
+    </div>
+    
     @for (exercise of exercises$ | async; track exercise.id) {
         <app-exercise-card [exercise]="exercise" (deleted)="onDeleteExercise($event)"/>
     }
