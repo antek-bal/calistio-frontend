@@ -13,7 +13,11 @@
       }
     </ul>
 
-    <app-button text="Return to list" routerLink="/exercises"/>
+    <div class="exercise-details-actions">
+      <app-button text="Edit" [routerLink]="['/exercises', exercise.id, 'edit']"/>
+      <app-button text="Delete" (clicked)="onDelete(exercise.id)"/>
+      <app-button text="Return to list" routerLink="/exercises"/>
+    </div>
   </div>
 } @else {
   <p>Exercise not found.</p>
