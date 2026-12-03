@@ -1,7 +1,7 @@
 import { ExerciseMuscle } from "./exercise-muscle";
 
 export interface Exercise {
-    id: number,
+    id: string,
     name: string,
     description: string,
     muscles: ExerciseMuscle[]

@@ -11,9 +11,9 @@ import { RouterLink } from '@angular/router';
 })
 export class ExerciseCardComponent {
   @Input({ required: true }) public exercise!: Exercise;
-  @Output() public deleted = new EventEmitter<number>();
+  @Output() public deleted = new EventEmitter<string>();
 
   public delete(): void {
-    this.deleted.emit(this.exercise.id)
+    this.deleted.emit(this.exercise.id);
   }
 }

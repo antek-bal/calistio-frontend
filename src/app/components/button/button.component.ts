@@ -11,6 +11,6 @@ export class ButtonComponent {
   @Output() public clicked = new EventEmitter<void>();
 
   public handleClick(): void {
-    this.clicked.emit()
+    this.clicked.emit();
   }
 }
