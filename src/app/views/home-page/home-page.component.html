@@ -1,5 +1,16 @@
-<div class="tile-list">
-    <div class="tile-container" routerLink="/exercises">
-        <p class="tile-title" routerLink="/exercises">Exercise list</p>
+<header class="home-page-header">
+    <div class="home-page-header-actions">
+        @if (!isLogged) {
+            <app-button text="Register"/>
+            <app-button text="Login"/>
+        } @else {
+            <div class="home-page-header-navigation">
+                <p class="home-page-header-navigation-link" routerLink="/exercises">Exercises</p>
+                <p class="home-page-header-navigation-link" routerLink="/exercises">Progression Tree</p>
+                <p class="home-page-header-navigation-link" routerLink="/exercises">Exercises</p>
+            </div>
+            <p class="home-page-header-navigation-link" routerLink="/exercises">Profile</p>
+            <app-button text="Log out"/>
+        }
     </div>
-</div>
+</header>
